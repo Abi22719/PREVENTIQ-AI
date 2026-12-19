@@ -1,0 +1,64 @@
+from fastapi import APIRouter
+
+from app.api.v1 import (
+    auth,
+    bayesian,
+    calibration,
+    causal,
+    classification,
+    copilot,
+    digital_twin,
+    early_warning,
+    edge,
+    energy_carbon,
+    equipment,
+    explainability,
+    fault_detection,
+    forecasting,
+    gemini,
+    governance,
+    health_history,
+    ingestion,
+    investigation_agent,
+    knowledge_graph,
+    learning,
+    operations,
+    optimizer,
+    preprocessing,
+    quality,
+    sensor_diagnostics,
+    simulator,
+    users,
+    what_if,
+)
+
+api_router = APIRouter()
+api_router.include_router(auth.router)
+api_router.include_router(users.router)
+api_router.include_router(equipment.router)
+api_router.include_router(ingestion.router)
+api_router.include_router(quality.router)
+api_router.include_router(preprocessing.router)
+api_router.include_router(fault_detection.router)
+api_router.include_router(classification.router)
+api_router.include_router(forecasting.router)
+api_router.include_router(explainability.router)
+api_router.include_router(causal.router)
+api_router.include_router(bayesian.router)
+api_router.include_router(knowledge_graph.router)
+api_router.include_router(digital_twin.router)
+api_router.include_router(simulator.router)
+api_router.include_router(calibration.router)
+api_router.include_router(optimizer.router)
+api_router.include_router(operations.router)
+api_router.include_router(learning.router)
+api_router.include_router(governance.router)
+api_router.include_router(investigation_agent.router)
+api_router.include_router(what_if.router)
+api_router.include_router(energy_carbon.router)
+api_router.include_router(sensor_diagnostics.router)
+api_router.include_router(health_history.router)
+api_router.include_router(early_warning.router)
+api_router.include_router(copilot.router)
+api_router.include_router(edge.router)
+api_router.include_router(gemini.router)

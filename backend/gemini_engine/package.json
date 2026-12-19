@@ -1,0 +1,10 @@
+{
+  "name": "preventiq-gemini-engine",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Centralized Google Gen AI (@google/genai) intelligence engine for PREVENTIQ AI backend",
+  "dependencies": {
+    "@google/genai": "^1.0.0"
+  }
+}

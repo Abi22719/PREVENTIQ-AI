@@ -1,0 +1,45 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: preventiq
+      POSTGRES_PASSWORD: preventiq_dev_password
+      POSTGRES_DB: preventiq_ai
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U preventiq -d preventiq_ai"]
+      interval: 5s
+      timeout: 5s
+      retries: 5
+
+  backend:
+    build:
+      context: ./backend
+    environment:
+      ENVIRONMENT: production
+      DATABASE_URL: postgresql+psycopg2://preventiq:preventiq_dev_password@postgres:5432/preventiq_ai
+      SECRET_KEY: replace-with-32-plus-char-random-secret-key-in-production
+      CORS_ORIGINS: '["http://localhost","http://localhost:5173"]'
+      SEED_DEFAULT_USERS: "false"
+    ports:
+      - "8000:8000"
+    volumes:
+      - backend_storage:/app/storage
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  frontend:
+    build:
+      context: ./frontend
+    ports:
+      - "80:80"
+    depends_on:
+      - backend
+
+volumes:
+  pgdata:
+  backend_storage:
